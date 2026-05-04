@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safepal-seed-phrase-recovery"
+version = "1.0.0"
+description = "Offline seed phrase recovery: BIP39 checksum repair, missing-word search and wordlist validation."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["safepal seed phrase", "safepal seed recovery", "bip39"]
+
+[project.scripts]
+safepal-seed-phrase = "safepalseed.engine:main"
+
+[tool.setuptools]
+package-dir = { "" = "lib" }
+packages = ["safepalseed"]
