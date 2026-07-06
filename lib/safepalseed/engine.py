@@ -5,3 +5,11 @@ from pathlib import Path
 
 VALID_WORD_COUNTS = (12, 15, 18, 21, 24)
 
+
+def load_wordlist(path):
+    # read a BIP39-style wordlist from disk, one word per line
+    words = []
+    with open(Path(path), "r", encoding="utf-8") as handle:
+        for line in handle:
+            word = line.strip().lower()
+            if word:
