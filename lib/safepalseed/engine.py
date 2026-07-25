@@ -13,3 +13,10 @@ def load_wordlist(path):
         for line in handle:
             word = line.strip().lower()
             if word:
+                words.append(word)
+    if len(words) != 2048:
+        raise ValueError("wordlist must contain exactly 2048 words, got %d" % len(words))
+    if len(set(words)) != 2048:
+        raise ValueError("wordlist contains duplicate entries")
+    return words
+
