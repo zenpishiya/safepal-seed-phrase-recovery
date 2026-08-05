@@ -20,3 +20,11 @@ def load_wordlist(path):
         raise ValueError("wordlist contains duplicate entries")
     return words
 
+
+def _checksum_bits(word_count):
+    total_bits = word_count * 11
+    cs_bits = total_bits // 33
+    ent_bits = total_bits - cs_bits
+    return ent_bits, cs_bits
+
+
