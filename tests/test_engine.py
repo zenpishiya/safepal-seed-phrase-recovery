@@ -16,3 +16,12 @@ from safepalseed.engine import (
 
 def sample_wordlist():
     # deterministic 2048-entry wordlist: 64 roots x 32 tails
+    roots = ["ba", "be", "bi", "bo", "bu", "ca", "ce", "ci", "co", "cu",
+             "da", "de", "di", "do", "du", "fa", "fe", "fi", "fo", "fu",
+             "ga", "ge", "gi", "go", "gu", "ha", "he", "hi", "ho", "hu",
+             "ja", "je", "ji", "jo", "ju", "ka", "ke", "ki", "ko", "ku",
+             "la", "le", "li", "lo", "lu", "ma", "me", "mi", "mo", "mu",
+             "na", "ne", "ni", "no", "nu", "pa", "pe", "pi", "po", "pu",
+             "ra", "re", "ri", "ro"]
+    tails = ["na", "ne", "ni", "no", "nu", "ra", "re", "ri", "ro", "ru",
+             "sa", "se", "si", "so", "su", "ta", "te", "ti", "to", "tu",
