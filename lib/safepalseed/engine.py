@@ -28,3 +28,10 @@ def _checksum_bits(word_count):
     return ent_bits, cs_bits
 
 
+def entropy_to_mnemonic(entropy_bytes, wordlist):
+    # map raw entropy to a checksum-valid mnemonic using the supplied wordlist
+    ent_bits = len(entropy_bytes) * 8
+    word_count = (ent_bits + ent_bits // 32) // 11
+    if word_count not in VALID_WORD_COUNTS:
+        raise ValueError("unsupported entropy length: %d bytes" % len(entropy_bytes))
+    cs_bits = word_count * 11 - ent_bits
