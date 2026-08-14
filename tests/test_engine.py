@@ -25,3 +25,12 @@ def sample_wordlist():
              "ra", "re", "ri", "ro"]
     tails = ["na", "ne", "ni", "no", "nu", "ra", "re", "ri", "ro", "ru",
              "sa", "se", "si", "so", "su", "ta", "te", "ti", "to", "tu",
+             "va", "ve", "vi", "vo", "vu", "wa", "we", "wi", "wo", "wu",
+             "ya", "ye"]
+    words = []
+    for i in range(2048):
+        words.append(roots[i // 32] + tails[i % 32])
+    return words
+
+
+class RecoveryEngineTest(unittest.TestCase):
