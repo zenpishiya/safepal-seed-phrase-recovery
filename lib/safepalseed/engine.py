@@ -35,3 +35,10 @@ def entropy_to_mnemonic(entropy_bytes, wordlist):
     if word_count not in VALID_WORD_COUNTS:
         raise ValueError("unsupported entropy length: %d bytes" % len(entropy_bytes))
     cs_bits = word_count * 11 - ent_bits
+    digest = hashlib.sha256(entropy_bytes).digest()
+    cs_val = digest[0] >> (8 - cs_bits)
+    combined = (int.from_bytes(entropy_bytes, "big") << cs_bits) | cs_val
+    indices = []
+    for shift in range(word_count - 1, -1, -1):
+        indices.append((combined >> (shift * 11)) & 0x7FF)
+    return [wordlist[i] for i in indices]
