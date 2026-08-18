@@ -34,3 +34,11 @@ def sample_wordlist():
 
 
 class RecoveryEngineTest(unittest.TestCase):
+    def setUp(self):
+        self.wordlist = sample_wordlist()
+        self.engine = RecoveryEngine(self.wordlist)
+
+    def test_entropy_roundtrip_is_valid(self):
+        phrase = entropy_to_mnemonic(bytes(range(16)), self.wordlist)
+        self.assertEqual(len(phrase), 12)
+        ok, message = self.engine.validate(phrase)
