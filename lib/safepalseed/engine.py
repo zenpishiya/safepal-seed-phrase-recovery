@@ -42,3 +42,11 @@ def entropy_to_mnemonic(entropy_bytes, wordlist):
     for shift in range(word_count - 1, -1, -1):
         indices.append((combined >> (shift * 11)) & 0x7FF)
     return [wordlist[i] for i in indices]
+
+
+def repair_checksum(words, wordlist):
+    # recompute the trailing checksum word while keeping entropy intact
+    indices = [wordlist.index(w) for w in words]
+    combined = 0
+    for idx in indices:
+        combined = (combined << 11) | idx
