@@ -42,3 +42,12 @@ class RecoveryEngineTest(unittest.TestCase):
         phrase = entropy_to_mnemonic(bytes(range(16)), self.wordlist)
         self.assertEqual(len(phrase), 12)
         ok, message = self.engine.validate(phrase)
+        self.assertTrue(ok, message)
+
+    def test_repair_checksum_restores_valid_phrase(self):
+        phrase = entropy_to_mnemonic(bytes(range(16)), self.wordlist)
+        broken = list(phrase)
+        broken[-1] = self.wordlist[(self.wordlist.index(broken[-1]) + 1) % 2048]
+        ok, _ = self.engine.validate(broken)
+        self.assertFalse(ok)
+        repaired = repair_checksum(broken, self.wordlist)
