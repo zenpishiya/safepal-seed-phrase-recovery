@@ -50,3 +50,10 @@ def repair_checksum(words, wordlist):
     combined = 0
     for idx in indices:
         combined = (combined << 11) | idx
+    ent_bits, cs_bits = _checksum_bits(len(words))
+    entropy_int = combined >> cs_bits
+    entropy_bytes = entropy_int.to_bytes(ent_bits // 8, "big")
+    expected_cs = hashlib.sha256(entropy_bytes).digest()[0] >> (8 - cs_bits)
+    new_combined = (entropy_int << cs_bits) | expected_cs
+    fixed_index = new_combined & 0x7FF
+    repaired = list(words[:-1]) + [wordlist[fixed_index]]
