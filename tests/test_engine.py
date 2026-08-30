@@ -51,3 +51,12 @@ class RecoveryEngineTest(unittest.TestCase):
         ok, _ = self.engine.validate(broken)
         self.assertFalse(ok)
         repaired = repair_checksum(broken, self.wordlist)
+        ok_after, message = self.engine.validate(repaired)
+        self.assertTrue(ok_after, message)
+        self.assertEqual(repaired[:-1], phrase[:-1])
+
+    def test_missing_word_search_finds_original(self):
+        phrase = entropy_to_mnemonic(bytes(range(16)), self.wordlist)
+        blanked = list(phrase)
+        blanked[5] = "?"
+        candidates = self.engine.search_missing(blanked, [5])
