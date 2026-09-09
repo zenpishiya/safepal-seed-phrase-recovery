@@ -60,3 +60,12 @@ class RecoveryEngineTest(unittest.TestCase):
         blanked = list(phrase)
         blanked[5] = "?"
         candidates = self.engine.search_missing(blanked, [5])
+        self.assertIn(phrase, candidates)
+        self.assertGreaterEqual(len(candidates), 1)
+        for candidate in candidates:
+            ok, message = self.engine.validate(candidate)
+            self.assertTrue(ok, message)
+
+
+if __name__ == "__main__":
+    unittest.main()
