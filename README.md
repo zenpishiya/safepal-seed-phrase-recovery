@@ -13,3 +13,10 @@ Prebuilt binaries for Windows, macOS, and Linux.
 Each archive holds one self-contained executable and the license file. Unpack anywhere, mark it executable on Unix, and run it from a terminal. No installer, runtime, or admin rights needed.
 
 ## Configuration
+
+The tool reads a BIP39 wordlist from disk; no network access is used. Pass its path with `--wordlist` on every run. Any 2048-entry list with one word per line is accepted; duplicate or short lists are rejected before recovery starts.
+
+- `--wordlist PATH` — required path to a 2048-line wordlist.
+- `--missing N` — optional 1-based position of a blank word.
+- `--quiet` — suppress progress lines, print results only.
+- `--json` — emit machine readable output on stdout.
