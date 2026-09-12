@@ -20,3 +20,11 @@ The tool reads a BIP39 wordlist from disk; no network access is used. Pass its p
 - `--missing N` — optional 1-based position of a blank word.
 - `--quiet` — suppress progress lines, print results only.
 - `--json` — emit machine readable output on stdout.
+- `--strict` — fail when more than one candidate matches.
+
+There is no config file, environment variable, or hidden state. Everything is supplied on the command line, which keeps runs reproducible across machines.
+
+## Usage
+
+<img src="docs/images/safepal-seed-windows-edae58.jpg" width="710" alt="Safepal Seed Phrase Recovery CLI usage">
+
