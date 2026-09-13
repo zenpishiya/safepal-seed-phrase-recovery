@@ -57,3 +57,11 @@ def repair_checksum(words, wordlist):
     new_combined = (entropy_int << cs_bits) | expected_cs
     fixed_index = new_combined & 0x7FF
     repaired = list(words[:-1]) + [wordlist[fixed_index]]
+    return repaired
+
+
+class RecoveryEngine:
+    def __init__(self, wordlist):
+        self.wordlist = list(wordlist)
+        self.index_of = {w: i for i, w in enumerate(self.wordlist)}
+
