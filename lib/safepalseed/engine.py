@@ -65,3 +65,10 @@ class RecoveryEngine:
         self.wordlist = list(wordlist)
         self.index_of = {w: i for i, w in enumerate(self.wordlist)}
 
+    def validate(self, words):
+        if len(words) not in VALID_WORD_COUNTS:
+            return False, "word count %d is not a valid BIP39 length" % len(words)
+        for position, word in enumerate(words):
+            if word not in self.index_of:
+                return False, "word %d (%s) is not in the wordlist" % (position + 1, word)
+        indices = [self.index_of[w] for w in words]
