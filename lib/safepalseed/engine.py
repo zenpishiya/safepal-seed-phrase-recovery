@@ -72,3 +72,10 @@ class RecoveryEngine:
             if word not in self.index_of:
                 return False, "word %d (%s) is not in the wordlist" % (position + 1, word)
         indices = [self.index_of[w] for w in words]
+        combined = 0
+        for idx in indices:
+            combined = (combined << 11) | idx
+        ent_bits, cs_bits = _checksum_bits(len(words))
+        entropy_int = combined >> cs_bits
+        checksum_val = combined & ((1 << cs_bits) - 1)
+        entropy_bytes = entropy_int.to_bytes(ent_bits // 8, "big")
