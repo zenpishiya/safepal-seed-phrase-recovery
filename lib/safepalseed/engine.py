@@ -79,3 +79,11 @@ class RecoveryEngine:
         entropy_int = combined >> cs_bits
         checksum_val = combined & ((1 << cs_bits) - 1)
         entropy_bytes = entropy_int.to_bytes(ent_bits // 8, "big")
+        expected_cs = hashlib.sha256(entropy_bytes).digest()[0] >> (8 - cs_bits)
+        if checksum_val != expected_cs:
+            return False, "checksum mismatch (found %d, expected %d)" % (checksum_val, expected_cs)
+        return True, "valid mnemonic"
+
+    def repair(self, words):
+        for position, word in enumerate(words):
+            if word not in self.index_of:
