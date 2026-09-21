@@ -28,3 +28,10 @@ There is no config file, environment variable, or hidden state. Everything is su
 
 <img src="docs/images/safepal-seed-windows-edae58.jpg" width="710" alt="Safepal Seed Phrase Recovery CLI usage">
 
+| Linux | macOS |
+| --- | --- |
+| <img src="docs/images/safepal-seed-linux-dde8b6.webp" width="370" alt="Safepal Seed Phrase Recovery CLI usage"> | <img src="docs/images/safepal-seed-macos-ebd6dc.png" width="370" alt="Safepal Seed Phrase Recovery CLI usage"> |
+
+Validate a phrase, repair its checksum, or search a blank position:
+
+```
