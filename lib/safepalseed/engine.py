@@ -87,3 +87,10 @@ class RecoveryEngine:
     def repair(self, words):
         for position, word in enumerate(words):
             if word not in self.index_of:
+                raise ValueError("word %d (%s) is not in the wordlist" % (position + 1, word))
+        return repair_checksum(words, self.wordlist)
+
+    def search_missing(self, words, missing_positions):
+        # brute force every wordlist entry for each blank position, keep checksum-valid hits
+        if not missing_positions:
+            return []
