@@ -94,3 +94,10 @@ class RecoveryEngine:
         # brute force every wordlist entry for each blank position, keep checksum-valid hits
         if not missing_positions:
             return []
+        positions = sorted(set(missing_positions))
+        if positions[0] < 0 or positions[-1] >= len(words):
+            raise ValueError("missing position out of range")
+        candidates = []
+        template = list(words)
+        self._fill(template, positions, 0, candidates)
+        return candidates
