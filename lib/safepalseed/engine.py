@@ -101,3 +101,11 @@ class RecoveryEngine:
         template = list(words)
         self._fill(template, positions, 0, candidates)
         return candidates
+
+    def _fill(self, template, positions, depth, candidates):
+        if depth == len(positions):
+            ok, _ = self.validate(template)
+            if ok:
+                candidates.append(list(template))
+            return
+        slot = positions[depth]
