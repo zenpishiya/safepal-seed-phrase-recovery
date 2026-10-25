@@ -109,3 +109,10 @@ class RecoveryEngine:
                 candidates.append(list(template))
             return
         slot = positions[depth]
+        for word in self.wordlist:
+            template[slot] = word
+            self._fill(template, positions, depth + 1, candidates)
+
+
+def _build_parser():
+    parser = argparse.ArgumentParser(prog="safepal-seed-phrase")
