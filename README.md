@@ -35,3 +35,11 @@ There is no config file, environment variable, or hidden state. Everything is su
 Validate a phrase, repair its checksum, or search a blank position:
 
 ```
+safepal-seed-phrase --wordlist words.txt validate word1 word2 word3
+safepal-seed-phrase --wordlist words.txt repair word1 word2 word3
+safepal-seed-phrase --wordlist words.txt search --missing 6 word1 word2 ? word4
+```
+
+Typical workflow:
+
+1. Copy the backup words exactly as written, in order.
