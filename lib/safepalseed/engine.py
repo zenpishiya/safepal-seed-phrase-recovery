@@ -116,3 +116,11 @@ class RecoveryEngine:
 
 def _build_parser():
     parser = argparse.ArgumentParser(prog="safepal-seed-phrase")
+    parser.add_argument("--wordlist", required=True, help="path to a 2048-word BIP39 wordlist file")
+    sub = parser.add_subparsers(dest="command")
+    sub.required = True
+    for name in ("validate", "repair"):
+        child = sub.add_parser(name)
+        child.add_argument("words", nargs="+", help="space separated mnemonic words")
+    search = sub.add_parser("search")
+    search.add_argument("--missing", required=True, help="comma separated 1-based positions")
