@@ -43,3 +43,10 @@ safepal-seed-phrase --wordlist words.txt search --missing 6 word1 word2 ? word4
 Typical workflow:
 
 1. Copy the backup words exactly as written, in order.
+2. Run `validate` to confirm the checksum before changing anything.
+3. If the checksum fails, run `repair` and compare the last word.
+4. If one word is illegible, run `search` with `--missing` set to that position.
+5. Re-run `validate` on the printed candidate before trusting it.
+
+Exit codes are stable for scripting:
+
