@@ -124,3 +124,10 @@ def _build_parser():
         child.add_argument("words", nargs="+", help="space separated mnemonic words")
     search = sub.add_parser("search")
     search.add_argument("--missing", required=True, help="comma separated 1-based positions")
+    search.add_argument("words", nargs="+", help="space separated mnemonic words, use ? for blanks")
+    return parser
+
+
+def main(argv=None):
+    parser = _build_parser()
+    args = parser.parse_args(argv)
