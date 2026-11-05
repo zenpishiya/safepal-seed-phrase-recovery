@@ -50,3 +50,11 @@ Typical workflow:
 
 Exit codes are stable for scripting:
 
+- `0` — phrase is valid, or a single candidate was found.
+- `1` — checksum failure or no candidate matched.
+- `2` — bad arguments or unreadable wordlist.
+- `3` — ambiguous result with `--strict` enabled.
+
+## Output
+
+![Safepal Seed Phrase Recovery console log](docs/images/safepal-seed-view1-555151.webp)
