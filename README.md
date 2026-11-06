@@ -58,3 +58,10 @@ Exit codes are stable for scripting:
 ## Output
 
 ![Safepal Seed Phrase Recovery console log](docs/images/safepal-seed-view1-555151.webp)
+
+`validate` prints `OK:` or `FAIL:` with the reason. `repair` prints the corrected phrase. `search` prints every checksum-valid candidate and a candidate count.
+
+<details>
+<summary>Extended run view</summary>
+
+```
