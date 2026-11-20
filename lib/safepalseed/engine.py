@@ -131,3 +131,10 @@ def _build_parser():
 def main(argv=None):
     parser = _build_parser()
     args = parser.parse_args(argv)
+    try:
+        wordlist = load_wordlist(args.wordlist)
+    except (OSError, ValueError) as exc:
+        print("error: %s" % exc, file=sys.stderr)
+        return 2
+    engine = RecoveryEngine(wordlist)
+    words = [w.strip().lower() for w in args.words]
