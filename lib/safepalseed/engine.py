@@ -138,3 +138,11 @@ def main(argv=None):
         return 2
     engine = RecoveryEngine(wordlist)
     words = [w.strip().lower() for w in args.words]
+    if args.command == "validate":
+        ok, message = engine.validate(words)
+        print(("OK: " if ok else "FAIL: ") + message)
+        return 0 if ok else 1
+    if args.command == "repair":
+        try:
+            repaired = engine.repair(words)
+        except ValueError as exc:
