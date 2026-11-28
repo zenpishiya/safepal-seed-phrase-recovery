@@ -65,3 +65,11 @@ Exit codes are stable for scripting:
 <summary>Extended run view</summary>
 
 ```
+$ safepal-seed-phrase --wordlist words.txt validate word1 word2 word3
+OK: checksum matches, 12 words, 128 bits of entropy
+
+$ safepal-seed-phrase --wordlist words.txt repair word1 word2 word3
+REPAIRED: word1 word2 word3 corrected
+
+$ safepal-seed-phrase --wordlist words.txt search --missing 6 word1 word2 ? word4
+1 candidate(s) found
