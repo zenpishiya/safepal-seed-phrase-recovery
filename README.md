@@ -73,3 +73,10 @@ REPAIRED: word1 word2 word3 corrected
 
 $ safepal-seed-phrase --wordlist words.txt search --missing 6 word1 word2 ? word4
 1 candidate(s) found
+```
+
+</details>
+
+## Project Structure
+
+```
