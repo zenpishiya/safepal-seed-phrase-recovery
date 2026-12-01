@@ -80,3 +80,11 @@ $ safepal-seed-phrase --wordlist words.txt search --missing 6 word1 word2 ? word
 ## Project Structure
 
 ```
+pyproject.toml
+lib/safepalseed/__init__.py
+lib/safepalseed/engine.py
+bin/safepal-seed-phrase.py
+tests/test_engine.py
+```
+
+Run local checks from the repository root:
