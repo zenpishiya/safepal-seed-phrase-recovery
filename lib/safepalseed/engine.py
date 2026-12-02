@@ -146,3 +146,10 @@ def main(argv=None):
         try:
             repaired = engine.repair(words)
         except ValueError as exc:
+            print("error: %s" % exc, file=sys.stderr)
+            return 2
+        print(" ".join(repaired))
+        return 0
+    positions = []
+    for part in args.missing.split(","):
+        part = part.strip()
