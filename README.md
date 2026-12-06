@@ -88,3 +88,10 @@ tests/test_engine.py
 ```
 
 Run local checks from the repository root:
+
+```
+python3 -m unittest discover -s tests -v
+python3 -m compileall -q .
+```
+
+The engine module holds the bit arithmetic, checksum recomputation, and blank-position search. The entry point only parses arguments and formats output, so core logic stays testable without a terminal.
