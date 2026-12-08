@@ -95,3 +95,11 @@ python3 -m compileall -q .
 ```
 
 The engine module holds the bit arithmetic, checksum recomputation, and blank-position search. The entry point only parses arguments and formats output, so core logic stays testable without a terminal.
+
+## Limitations
+
+Recovery works only against the supplied wordlist and cannot restore entropy that was never present. A blank search enumerates the full wordlist per blank, so several blanks take noticeably longer. The checksum alone cannot prove a phrase belongs to a specific wallet.
+
+- The tool never signs transactions and never derives addresses.
+- It does not guess word order permutations.
+- It cannot recover a phrase with two or more unknown words quickly.
