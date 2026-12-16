@@ -153,3 +153,11 @@ def main(argv=None):
     positions = []
     for part in args.missing.split(","):
         part = part.strip()
+        if part:
+            positions.append(int(part) - 1)
+    try:
+        candidates = engine.search_missing(words, positions)
+    except ValueError as exc:
+        print("error: %s" % exc, file=sys.stderr)
+        return 2
+    for candidate in candidates:
