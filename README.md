@@ -103,3 +103,10 @@ Recovery works only against the supplied wordlist and cannot restore entropy tha
 - The tool never signs transactions and never derives addresses.
 - It does not guess word order permutations.
 - It cannot recover a phrase with two or more unknown words quickly.
+- Wordlists are not bundled; supply your own copy.
+- Output is plain text on stdout, with no file writing.
+- No telemetry, no update check, no background process.
+- Results depend entirely on the accuracy of the words you type.
+- A checksum-valid phrase may still be the wrong wallet backup.
+- Keep backups offline; do not paste real words into shared machines.
+- The license is MIT; review it before redistribution.
