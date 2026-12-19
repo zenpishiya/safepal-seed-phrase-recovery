@@ -161,3 +161,10 @@ def main(argv=None):
         print("error: %s" % exc, file=sys.stderr)
         return 2
     for candidate in candidates:
+        print(" ".join(candidate))
+    print("candidates: %d" % len(candidates))
+    return 0 if candidates else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
